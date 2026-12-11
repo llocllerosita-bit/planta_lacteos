@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Estilos del sistema Perlas · Agrolac
+   Este archivo reemplaza los bloques <style> que estaban dentro de las vistas.
+   Se carga en todas las páginas desde resources/views/partials/tema.blade.php
+   ========================================================================== */
+
+/* 1. Colores del sistema (para cambiar la paleta basta con editar estas variables) */
+:root {
+    --verde:#1e5a3a; --verde2:#2a7a4f; --verde-osc:#10331f;   /* verde pasto: menú, botones y títulos */
+    --oro:#d9a21b;                                              /* dorado "manos de oro": acentos */
+    --fondo:#f6f5ef;                                            /* fondo crema */
+    --sb-texto:#d3e5da; --sb-muted:#9fc2ad; --sb-seccion:#86ad96;
+
+    --bs-primary:#2a7a4f; --bs-primary-rgb:42,122,79;
+    --bs-primary-text-emphasis:#10331f; --bs-primary-bg-subtle:#dcefe3; --bs-primary-border-subtle:#b8dcc6;
+    --bs-link-color:#1e5a3a; --bs-link-color-rgb:30,90,58; --bs-link-hover-color:#10331f; --bs-link-hover-color-rgb:16,51,31;
+}
+.btn-primary { --bs-btn-bg:#2a7a4f; --bs-btn-border-color:#2a7a4f; --bs-btn-hover-bg:#1e5a3a; --bs-btn-hover-border-color:#1e5a3a;
+               --bs-btn-active-bg:#10331f; --bs-btn-active-border-color:#10331f; --bs-btn-disabled-bg:#2a7a4f; --bs-btn-disabled-border-color:#2a7a4f; }
+.btn-outline-primary { --bs-btn-color:#2a7a4f; --bs-btn-border-color:#2a7a4f; --bs-btn-hover-bg:#2a7a4f; --bs-btn-hover-border-color:#2a7a4f;
+               --bs-btn-active-bg:#1e5a3a; --bs-btn-active-border-color:#1e5a3a; --bs-btn-disabled-color:#2a7a4f; --bs-btn-disabled-border-color:#2a7a4f; }
+.form-control:focus, .form-select:focus { border-color:#6fb48c; box-shadow:0 0 0 .25rem rgba(42,122,79,.2); }
+.form-check-input:checked { background-color:#2a7a4f; border-color:#2a7a4f; }
+.page-link { color:#1e5a3a; } .page-item.active .page-link { background:#2a7a4f; border-color:#2a7a4f; color:#fff; }
+.logo-marca { height:44px; width:auto; border-radius:.4rem; background:#fff; padding:2px; }
+
+/* 2. Estructura general: menú lateral, barra superior, tarjetas y tablas */
+    body { background:var(--fondo); font-family:'Segoe UI',system-ui,sans-serif; }
+    .sidebar { width:250px; background:linear-gradient(180deg,var(--verde),var(--verde-osc)); min-height:100vh; position:fixed; top:0; left:0; z-index:1030; }
+    .sidebar .brand { padding:1.3rem 1.2rem; color:#fff; font-weight:700; font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,.1); }
+    .sidebar .brand small { display:block; font-weight:400; font-size:.72rem; color:var(--sb-muted); }
+    .sidebar .seccion { color:var(--sb-seccion); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; padding:1rem 1.2rem .3rem; }
+    .sidebar a.nav-link { color:var(--sb-texto); padding:.55rem 1.2rem; border-left:3px solid transparent; font-size:.92rem; }
+    .sidebar a.nav-link i { width:1.4rem; display:inline-block; }
+    .sidebar a.nav-link:hover { background:rgba(255,255,255,.07); color:#fff; }
+    .sidebar a.nav-link.active { background:rgba(255,255,255,.12); color:#fff; border-left-color:var(--oro); }
+    .contenido { margin-left:250px; }
+    .topbar { background:#fff; border-bottom:1px solid #e3e8f0; padding:.8rem 1.5rem; }
+    .card { border:0; box-shadow:0 1px 4px rgba(16,51,31,.08); border-radius:.75rem; }
+    .card-header { background:#fff; border-bottom:1px solid #eef1f6; font-weight:600; border-radius:.75rem .75rem 0 0 !important; }
+    .kpi .icono { width:48px; height:48px; border-radius:.75rem; display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+    .table thead th { font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:#6b7a90; background:#f8fafc; border-bottom:1px solid #e3e8f0; }
+    .page-title { font-weight:700; color:var(--verde); }
+    @media (max-width:991px){ .sidebar{ transform:translateX(-100%); transition:.2s; } .sidebar.abierto{ transform:none; } .contenido{ margin-left:0; } }
+    @media print { .sidebar,.topbar,.no-print,.alert { display:none !important; } .contenido{ margin:0; } body{ background:#fff; } .card{ box-shadow:none; border:1px solid #ccc; } }
+
+
+/* 3. Pantalla de ingreso (login) */
+    .lado { background:linear-gradient(160deg,var(--verde),var(--verde-osc)); color:#fff; }
+    .btn-login { background:var(--verde2); border-color:var(--verde2); color:#fff; }
+    .btn-login:hover { background:var(--verde); color:#fff; }
+    body { background:var(--fondo); }
+
+
+/* 4. Recepción de leche: tabla semanal por proveedor */
+.semana th, .semana td { white-space:nowrap; font-size:.85rem; vertical-align:middle; }
+.semana thead th { text-align:center; }
+.semana .prov { position:sticky; left:0; background:#fff; z-index:1; min-width:180px; box-shadow:2px 0 3px -2px rgba(0,0,0,.15); }
+.semana thead .prov, .semana tfoot .prov { background:#f8fafc; }
+.semana .cero { color:#c3cad5; }
+.semana .elegido { background:#fff7e6; }
+.semana .campo { width:84px; min-width:84px; }
+.semana .total { text-align:right; font-weight:600; background:#f8fafc; }
+.semana td.rech a { color:#dc3545; font-weight:600; }
+.semana td a { text-decoration:none; color:inherit; display:block; text-align:right; }
+.tab-dia { text-align:center; min-width:96px; line-height:1.2; }
+.tab-dia small { display:block; font-weight:400; }
